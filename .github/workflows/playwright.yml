@@ -1,0 +1,37 @@
+name: Playwright Tests
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    env:
+      UMSSY_EMAIL: ${{ secrets.UMSSY_EMAIL }}
+      UMSSY_PASSWORD: ${{ secrets.UMSSY_PASSWORD }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+    - name: Validate required secrets
+      shell: bash
+      run: |
+        if [ -z "$UMSSY_EMAIL" ] || [ -z "$UMSSY_PASSWORD" ]; then
+          echo "::error::Configure the UMSSY_EMAIL and UMSSY_PASSWORD repository secrets before running this workflow."
+          exit 1
+        fi
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Chromium
+      run: npx playwright install --with-deps chromium
+    - name: Run TC-V12-062
+      run: npx playwright test tests/tc-062-aviso-afinidad.spec.ts --project=chromium --workers=1 --retries=0
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 30
