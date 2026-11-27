@@ -1,0 +1,18 @@
+{
+  "name": "test-case-automatizado-grp-rosemary",
+  "version": "1.0.0",
+  "description": "Suite E2E Dual Backend + Frontend (Chrome visible, Capturas, Video .webm, HTML Interactivo y PDF) — HU-08 AC-08.1",
+  "scripts": {
+    "test": "playwright test",
+    "test:hu08": "node run_hu08_ac08_1.mjs",
+    "test:hu08:headless": "node run_hu08_ac08_1.mjs --headless",
+    "test:report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^18.0.10",
+    "typescript": "^5.6.0"
+  }
+}
