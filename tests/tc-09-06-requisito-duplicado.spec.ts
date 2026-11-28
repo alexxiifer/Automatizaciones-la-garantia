@@ -2,14 +2,14 @@ import { test, expect } from '@playwright/test';
 
 // Modo de exposición: ralentiza las acciones sin añadir esperas al flujo funcional.
 const modoDemostracion = process.env.UMSSPIRA_DEMO === '1';
-test.use({ launchOptions: modoDemostracion ? { slowMo: 1200 } : {} });
+test.use({ launchOptions: modoDemostracion ? { slowMo: 3000 } : {} });
 
 // Sprint 3 · La Garantía — Equipo B · EPIC 5 · HU-09 · F-07.
 // Funcional negativa: partición de equivalencia de requisitos idénticos.
 test('TC5-S3-09-06: un requisito técnico idéntico no se agrega dos veces', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'La entrada protegida de contraseña utiliza CDP de Chromium.');
   if (modoDemostracion) {
-    test.setTimeout(120_000);
+    test.setTimeout(180_000);
   }
 
   const correo = process.env.UMSSPIRA_EMPRESA_EMAIL;
